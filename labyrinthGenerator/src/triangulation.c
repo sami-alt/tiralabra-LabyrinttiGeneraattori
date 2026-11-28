@@ -164,7 +164,7 @@ int bowyer_watson(Triangulation *triangulation){
     //printf("Create super triangle\n");
     if (!triangulation_create_super_triangle(triangulation)) {
     
-        return 0; 
+        return -1; 
     }
     //printf("Super triangle created\n");
 

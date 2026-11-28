@@ -65,7 +65,15 @@ int point_in_circumcicle(Triangle t, const Point *points, Point p) {
     return determinant < 0;
 }
 
+
+/*
+    Tarkistaa onko piste kolmion sisällä.
+    Palauttaa 1 jos piste on kolmion sisällä, 0 jos ei.
+*/
 int point_in_triangle(Point p, Triangle t, const Point *points) {
+    if (get_triangle_orientation(t, points) == COLLINEAR) {
+        return 0;
+    }
     Point p1 = points[t.p1];
     Point p2 = points[t.p2];
     Point p3 = points[t.p3];

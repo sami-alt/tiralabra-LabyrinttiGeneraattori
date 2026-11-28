@@ -165,6 +165,7 @@ void test_kruskal_disconnected_fails(void) {
     TEST_ASSERT_EQUAL_INT(-1, kruskal_minimum_spanning_tree(&g, 4, &mst));
 
     graph_free(&g);
+    graph_free(&mst);
 }
 
 void test_kruskal_input_graph_not_mutated(void){

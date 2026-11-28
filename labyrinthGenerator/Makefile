@@ -56,12 +56,19 @@ PROGRAM = labyrinth
 PROGRAM_SRC = src/main.c
 LIB_SRC = $(SRC)
 
-.PHONY: all program test coverage static-analysis cppcheck clang-tidy clean
+VISUALICE_PROGRAM = visualice
+VISUALICE_SRC = src/visualice.c
+VISUALICE_MAIN_SRC = src/visualice_main.c
 
-all: program test
+.PHONY: all program visualize test coverage static-analysis cppcheck clang-tidy clean
 
-$(PROGRAM): $(LIB_SRC) $(PROGRAM_SRC)
-	$(CC) $(CFLAGS) $(INCLUDES) $(LIB_SRC) $(PROGRAM_SRC) $(LDLIBS) -o $(PROGRAM)
+all: program visualize test
+
+$(PROGRAM): $(LIB_SRC) $(PROGRAM_SRC) $(VISUALICE_SRC)
+	$(CC) $(CFLAGS) $(INCLUDES) $(LIB_SRC) $(PROGRAM_SRC) $(VISUALICE_SRC) `sdl2-config --cflags --libs` $(LDLIBS) -o $(PROGRAM)
+
+$(VISUALICE_PROGRAM): $(LIB_SRC) $(VISUALICE_SRC) $(VISUALICE_MAIN_SRC)
+	$(CC) $(CFLAGS) $(INCLUDES) $(LIB_SRC) $(VISUALICE_SRC) $(VISUALICE_MAIN_SRC) `sdl2-config --cflags --libs` $(LDLIBS) -o $(VISUALICE_PROGRAM)
 
 $(TEST_BINARY): $(SRC_OBJECTS) $(TEST_OBJECTS) $(UNITY_OBJECT)
 	$(CC) $(CFLAGS) $(COVERAGE_FLAGS) $^ $(LDLIBS) -o $@
@@ -79,6 +86,8 @@ $(UNITY_OBJECT): $(UNITY_SRC) | $(OBJECT_DIR)
 	$(CC) $(CFLAGS) $(COVERAGE_FLAGS) $(INCLUDES) -c $< -o $@
 
 program: $(PROGRAM)
+
+visualize: $(VISUALICE_PROGRAM)
 
 test: $(TEST_BINARY)
 	./$(TEST_BINARY)
@@ -103,5 +112,6 @@ clang-tidy:
 clean:
 	rm -f $(TEST_BINARY)
 	rm -f $(PROGRAM)
+	rm -f $(VISUALICE_PROGRAM)
 	rm -f *.gcda *.gcno *.gcov
 	rm -rf $(COVERAGE_DIR)
