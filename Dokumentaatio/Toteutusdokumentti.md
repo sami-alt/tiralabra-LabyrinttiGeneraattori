@@ -61,7 +61,9 @@ Aika- ja tilavaatimuksia ei ole vielä tutkittu kattavasti. Algoritmien teoreett
 
 ## Puutteet ja parannusehdotukset
 
-Projektin puutteita ja mahdollisia parannuskohteita arvioidaan tarkemmin toteutuksen ja testauksen edetessä. Erityisesti huomiota kiinnitetään algoritmien suorituskykyyn, muistinhallintaan, virhetilanteiden käsittelyyn sekä koodin ylläpidettävyyteen.
+Projektin puutteita ja mahdollisia parannuskohteita arvioidaan tarkemmin toteutuksen ja testauksen edetessä. Erityisesti huomiota kiinnitetään algoritmien suorituskykyyn, muistinhallintaan, virhetilanteiden käsittelyyn sekä koodin ylläpidettävyyteen
+
+Liukulukujen tarkkuus voi aiheuttaa ongelmia esim tilanteessa jossa kollineaarisuus tarkistetaan mutta determinatti ei ole täsmälleen 0.
 
 ## LLM:n käyttö
 
@@ -70,6 +72,8 @@ Olen käyttänyt suuria kielimalleja (LLM) apuna projektin eri vaiheissa.
 Projektin alkuvaiheessa hyödynsin ChatGPT:tä Delaunay-triangulaation ja Bowyer–Watson-algoritmin toiminnan opiskelussa ja ymmärtämisessä. Käytin sitä myös projektin rakenteen ja moduulijaon suunnittelun tukena.
 
 Testauksen suunnittelussa hyödynsin GitHub Copilotia mahdollisten testaamatta jääneiden tapausten tunnistamiseen. Sen avulla sain ideoita lisätesteihin, joilla pystyin parantamaan testikattavuutta.
+
+Copilot agenttia käytettiin tarkemapaa SDL2 graafisen kirjaston implementoimiseen osaksi projektin kehitystä ja tulosten visualisointia.
 
 LLM-työkalut ovat toimineet ensisijaisesti opiskelun, suunnittelun ja testauksen tukena. Olen itse arvioinut ehdotuksia ja vastannut niiden soveltamisesta projektin toteutukseen.
 

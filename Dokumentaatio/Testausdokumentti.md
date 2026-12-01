@@ -17,7 +17,9 @@ lopputuloksen, kun komento ajetaan `labyrinthGenerator`-hakemistossa.
 
 Bowyer–Watson-algoritmi, joka muodostaa ohjelman geometrisen ytimen, on kattavasti yksikkötestattu. Myös Union-Find-tietorakenne, Kruskalin algoritmi ja graafin muodostamiseen liittyvät toiminnot on testattu yksikkötesteillä. Testeissä tarkastellaan yksittäisten toimintojen oikeellisuuden lisäksi algoritmien tarvitsemien tietorakenteiden toimintaa.
 
-Varsinaisia integraatiotestejä ei ole vielä toteutettu, sillä kaikkia ohjelmiston osia ei ole vielä integroitu toisiinsa. Integraatiotestauksen tarkoituksena on myöhemmin varmistaa, että ohjelmiston eri osat toimivat oikein yhdessä.
+Integraatio testit tutkivat pipeline rakenteen toiminnallisuutta ja virheetöntä toiminnalisuutta ja näitä on toetuttu toistaiseksi 8 kpl.
+
+End-to-End testit ovat vielä toteuttamatta
 
 Kolmannen viikkoraportin aikaan rivien testikattavuus on 90,79 %. Testaamatta jäänyt koodi liittyy pääasiassa poikkeustilanteiden käsittelyyn, kuten muistinvarauksen epäonnistumiseen. Näiden tilanteiden testaaminen vaatii erillisiä testausjärjestelyjä, eikä niitä ole vielä toteutettu.
 
