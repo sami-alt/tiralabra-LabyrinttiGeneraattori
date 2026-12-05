@@ -59,8 +59,9 @@ LIB_SRC = $(SRC)
 VISUALICE_PROGRAM = visualice
 VISUALICE_SRC = src/visualice.c
 VISUALICE_MAIN_SRC = src/visualice_main.c
+E2E_TEST_BINARY = e2e_runner
 
-.PHONY: all program visualize test coverage static-analysis cppcheck clang-tidy clean
+.PHONY: all program visualize test e2e coverage static-analysis cppcheck clang-tidy clean
 
 all: program visualize test
 
@@ -92,6 +93,12 @@ visualize: $(VISUALICE_PROGRAM)
 test: $(TEST_BINARY)
 	./$(TEST_BINARY)
 
+$(E2E_TEST_BINARY): tests/test_cli_e2e.c $(UNITY_SRC)
+	$(CC) $(CFLAGS) $(INCLUDES) $^ -o $@
+
+e2e: $(PROGRAM) $(E2E_TEST_BINARY)
+	./$(E2E_TEST_BINARY)
+
 coverage: clean
 	$(MAKE) --no-print-directory $(TEST_BINARY)
 	./$(TEST_BINARY)
@@ -111,6 +118,7 @@ clang-tidy:
 
 clean:
 	rm -f $(TEST_BINARY)
+	rm -f $(E2E_TEST_BINARY)
 	rm -f $(PROGRAM)
 	rm -f $(VISUALICE_PROGRAM)
 	rm -f *.gcda *.gcno *.gcov

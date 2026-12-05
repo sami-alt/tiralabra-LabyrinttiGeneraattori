@@ -156,7 +156,7 @@ int bowyer_watson(Triangulation *triangulation){
 
 
     if (triangulation->num_points < 3 || triangulation->num_triangles != 0) {
-        return 0; // Not enough points or no triangles to process
+        return 0;
     }
     
     int original_point_count = triangulation->num_points;

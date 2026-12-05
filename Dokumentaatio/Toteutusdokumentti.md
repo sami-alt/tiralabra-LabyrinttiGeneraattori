@@ -1,82 +1,94 @@
 # Toteutusdokumentti
 
-## Projektin rakenne
+## Ohjelman toiminta
 
-Projekti on jaettu useisiin moduuleihin, joista jokaisella on oma selkeä vastuualueensa. Tavoitteena on ollut pitää tietorakenteiden toteutukset, algoritmit ja ohjelman muu toiminnallisuus erillään toisistaan. Tämä helpottaa koodin ylläpitoa, testaamista ja jatkokehitystä.
+Labyrintin muodostus etenee seuraavissa vaiheissa:
 
-Geometriset tietorakenteet, kuten pisteet, särmät ja kolmiot, on toteutettu omissa moduuleissaan. Näiden moduulien tehtävänä on tarjota yksinkertaiset operaatiot tietorakenteiden käsittelyyn. Esimerkiksi `point`-moduuli vastaa pisteiden käsittelystä ja `triangle`-moduuli kolmioihin liittyvistä geometrisista operaatioista.
+1. `rooms` sijoittaa annetun siemenluvun perusteella huonepisteet ruudukkoon.
+   Pisteiden välinen vähimmäisetäisyys tarkistetaan sijoittelun aikana.
+2. `triangulation` muodostaa huonepisteistä Delaunay-triangulaation
+   inkrementaalisella Bowyer–Watson-algoritmilla. Algoritmi aloittaa
+   superkolmiosta, lisää pisteet yksi kerrallaan ja päivittää pisteen ympäriltä
+   muuttuvan kolmioalueen.
+3. `graph` muodostaa triangulaation särmistä painotetun graafin. Särmän paino
+   on sen päätepisteiden välinen euklidinen etäisyys.
+4. `kruskal` valitsee graafista virittävän minimipuun. `union_find` auttaa
+   havaitsemaan, yhdistäisikö valittu särmä jo toisiinsa yhteydessä olevat
+   komponentit.
+5. `render` piirtää minimipuun särmät ruudukkoon L-muotoisina käytävinä ja
+   merkitsee huonepisteet. Komentoriviohjelma tulostaa ruudukon ASCII-merkkeinä.
 
-Algoritmit on erotettu omiin moduuleihinsa. `triangulation`-moduuli toteuttaa Bowyer–Watson-algoritmin, jolla muodostetaan Delaunay-triangulaatio. `union_find`-moduuli tarjoaa Union-Find-tietorakenteen, jota `kruskal`-moduuli hyödyntää minimivirittävän puun muodostamisessa.
+`generator` yhdistää nämä vaiheet ja huolehtii välitulosten vapauttamisesta.
+Jos jokin muodostusvaihe epäonnistuu, generaattori palauttaa virheen sen sijaan,
+että palauttaisi keskeneräisen ruudukon.
 
-Muut moduulit vastaavat labyrintin muodostamisen ja tulostamisen eri vaiheista. `rooms`-moduuli huolehtii huoneiden sijoittelusta, `graph`-moduuli graafin käsittelystä, `generator`-moduuli yhdistää labyrintin muodostamiseen tarvittavat vaiheet ja `render`-moduuli vastaa valmiin labyrintin ASCII-visualisoinnista.
+## Moduulit ja tiedostorakenne
 
-Modulaarisen rakenteen ansiosta yksittäisiä osia voidaan kehittää ja testata erillään muusta ohjelmasta. Esimerkiksi geometrisia operaatioita ja algoritmeja voidaan testata yksikkötesteillä ilman, että koko labyrinttigeneraattoria tarvitsee suorittaa.
+Lähdekoodi on hakemistossa `labyrinthGenerator/src/`. Julkiset tietorakenteet
+ja funktioiden rajapinnat on määritelty vastaavissa otsikkotiedostoissa.
 
-Testejä on kirjoitettu samaan aikaan kuin niiden testaamia toiminnallisuuksia joten projektin testi kattavuus on ollut koko projektin ajan hyvä. Olen pyrkinyt nimeämään funktiot kuvaavasti että koodi olisi mahdollisimman itseään dokumentoivaa.
+| Moduuli | Vastuu |
+| --- | --- |
+| `point` | Kaksiulotteisen pisteen luonti ja vertailu |
+| `edge`, `edge_list` | Graafin särmät sekä särmälistan käsittely |
+| `triangle` | Kolmioiden geometriset laskut ja testit |
+| `triangulation` | Kolmioverkko ja Bowyer–Watson-algoritmi |
+| `graph` | Painotetun graafin muodostus triangulaatiosta |
+| `union_find` | Joukkojen yhdistäminen ja yhteyksien tarkistus |
+| `kruskal` | Virittävän minimipuun muodostaminen |
+| `rooms` | Siemenohjattu huonepisteiden sijoittelu |
+| `render` | ASCII-ruudukon luonti ja vapautus |
+| `generator` | Koko labyrintin muodostusputken orkestrointi |
+| `main` | Komentoriviparametrit, virheviestit ja ASCII-tulostus |
+| `visualice` | SDL2-visualisointi muodostuksen vaiheista |
+| `visualice_main` | Erillisen visualisointiohjelman komentorivikäynnistys |
 
-|-- labyrinthGenerator
-|   |-- Makefile
-|   |-- src
-|   |   |-- edge.c
-|   |   |-- edge.h
-|   |   |-- edge_list.c
-|   |   |-- edge_list.h
-|   |   |-- generator.c
-|   |   |-- generator.h
-|   |   |-- graph.c
-|   |   |-- graph.h
-|   |   |-- kruskal.c
-|   |   |-- kruskal.h
-|   |   |-- main.c
-|   |   |-- point.c
-|   |   |-- point.h
-|   |   |-- render.c
-|   |   |-- render.h
-|   |   |-- rooms.c
-|   |   |-- rooms.h
-|   |   |-- triangle.c
-|   |   |-- triangle.h
-|   |   |-- triangulation.c
-|   |   |-- triangulation.h
-|   |   |-- union_find.c
-|   |   `-- union_find.h
-|   |-- tests
-|   |   |-- test_edge.c
-|   |   |-- test_edge_list.c
-|   |   |-- test_generator.c
-|   |   |-- test_graph.c
-|   |   |-- test_integration.c
-|   |   |-- test_kruskal.c
-|   |   |-- test_main.c
-|   |   |-- test_point.c
-|   |   |-- test_render.c
-|   |   |-- test_rooms.c
-|   |   |-- test_triangle.c
-|   |   |-- test_triangulation.c
-|   |   `-- test_union_find.c
+Yksikkö- ja pipeline-testit ovat hakemistossa `labyrinthGenerator/tests/`.
+Unity-testikirjasto sijaitsee projektin juuressa `Unity/`.
 
-## Aika- ja tilavaatimukset
+## Syötteet ja toistettavuus
 
-Aika- ja tilavaatimuksia ei ole vielä tutkittu kattavasti. Algoritmien teoreettisia aikavaativuuksia on käsitelty projektin määrittelydokumentissa. Toteutuneen ohjelman suorituskykyä ja muistinkäyttöä on tarkoitus arvioida tarkemmin projektin viimeistelyvaiheessa.
+Komentoriviohjelma hyväksyy huoneiden määrän, ruudukon leveyden ja korkeuden,
+huonepisteiden vähimmäisetäisyyden sekä satunnaislukusiemenen tässä
+järjestyksessä. Oletusarvot ovat 20 huonetta, leveys 60, korkeus 30,
+vähimmäisetäisyys 5 ja siemen 42. Sama siemen ja samat muut parametrit tuottavat
+saman huonepistejoukon.
 
-## Puutteet ja parannusehdotukset
+Huoneet mallinnetaan pisteinä, eivät erillisinä monisoluisina huonealueina.
+Käytävät piirretään ruudukkoon vaakasuorasta ja pystysuorasta osuudesta
+muodostuvina L-muotoina.
 
-Projektin puutteita ja mahdollisia parannuskohteita arvioidaan tarkemmin toteutuksen ja testauksen edetessä. Erityisesti huomiota kiinnitetään algoritmien suorituskykyyn, muistinhallintaan, virhetilanteiden käsittelyyn sekä koodin ylläpidettävyyteen
+## Kääntäminen ja testaus
 
-Liukulukujen tarkkuus voi aiheuttaa ongelmia esim tilanteessa jossa kollineaarisuus tarkistetaan mutta determinatti ei ole täsmälleen 0.
+Makefile sijaitsee hakemistossa `labyrinthGenerator/`. `make` kääntää
+komentoriviohjelman, erillisen visualisointiohjelman ja testit. CLI- ja
+visualisointiohjelmat linkitetään SDL2:een, joten niiden kääntäminen vaatii
+SDL2-kehityskirjaston ja `sdl2-config`-komennon. Testien suorittaminen ei
+itsessään tarvitse SDL2:ta.
 
-## LLM:n käyttö
+Testit voi ajaa komennolla `make -C labyrinthGenerator test`. Kattavuuden
+mittaus ja staattinen analyysi on kuvattu [testausdokumentissa](./Testausdokumentti.md).
+Suorituskyvystä tai muistinkäytöstä ei ole tehty erillistä empiiristä
+mittausta. Bowyer–Watson-toteutus käy kolmioverkkoa läpi pisteitä lisättäessä,
+ja Kruskalin suoritusaikaan vaikuttaa graafin särmien järjestäminen.
 
-Olen käyttänyt suuria kielimalleja (LLM) apuna projektin eri vaiheissa.
+## Rajaukset ja jatkokehitys
 
-Projektin alkuvaiheessa hyödynsin ChatGPT:tä Delaunay-triangulaation ja Bowyer–Watson-algoritmin toiminnan opiskelussa ja ymmärtämisessä. Käytin sitä myös projektin rakenteen ja moduulijaon suunnittelun tukena.
+Liukulukulaskenta vaikuttaa geometristen rajatapausten, kuten lähes
+kollineaaristen pisteiden ja ympärysympyrän rajalla olevien pisteiden,
+käsittelyyn. Näiden tapausten laajempi testaus ja allokaatiovirheiden
+järjestelmällinen testaaminen ovat jatkokehityskohteita. Myöskään CLI:n ja
+SDL2-visualisoinnin automaattisia end-to-end-testejä ei ole toteutettu.
 
-Testauksen suunnittelussa hyödynsin GitHub Copilotia mahdollisten testaamatta jääneiden tapausten tunnistamiseen. Sen avulla sain ideoita lisätesteihin, joilla pystyin parantamaan testikattavuutta.
+## LLM-työkalujen käyttö
 
-Copilot agenttia käytettiin tarkemapaa SDL2 graafisen kirjaston implementoimiseen osaksi projektin kehitystä ja tulosten visualisointia.
+LLM-työkaluja on käytetty projektin eri vaiheissa opiskelun, suunnittelun ja
+testauksen tukena. ChatGPT:tä hyödynnettiin Delaunay-triangulaation ja
+Bowyer–Watson-algoritmin opiskelussa sekä projektirakenteen suunnittelussa.
+GitHub Copilotia käytettiin testaustapausten ideointiin ja SDL2-visualisoinnin
+toteutuksen tukena. Ehdotuksia arvioitiin ennen niiden soveltamista
+projektiin.
 
-LLM-työkalut ovat toimineet ensisijaisesti opiskelun, suunnittelun ja testauksen tukena. Olen itse arvioinut ehdotuksia ja vastannut niiden soveltamisesta projektin toteutukseen.
+## Lähde
 
-## Linkit
-
-- **Xorshift32-satunnaislukugeneraattori:** [How does xorshift32 work?](https://stackoverflow.com/questions/53886131/how-does-xorshift32-works)
+- [Xorshift32-satunnaislukugeneraattori](https://stackoverflow.com/questions/53886131/how-does-xorshift32-works)
