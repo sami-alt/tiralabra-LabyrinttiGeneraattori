@@ -31,6 +31,9 @@ make -C labyrinthGenerator test      # kääntää ja ajaa testit
 
 ## Käyttö
 
+Yksityiskohtainen suomenkielinen käyttöohje löytyy
+[dokumentaatiosta](./Dokumentaatio/Käyttöohje.md).
+
 Komentoriviohjelma tulostaa labyrintin terminaaliin:
 
 ```bash

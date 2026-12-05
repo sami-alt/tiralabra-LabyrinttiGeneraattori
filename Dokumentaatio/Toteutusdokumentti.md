@@ -58,6 +58,38 @@ Huoneet mallinnetaan pisteinä, eivät erillisinä monisoluisina huonealueina.
 Käytävät piirretään ruudukkoon vaakasuorasta ja pystysuorasta osuudesta
 muodostuvina L-muotoina.
 
+## Algoritmien tilavaativuus
+
+Tilavaativuus kuvaa sitä, miten algoritmin tarvitsema muisti kasvaa syötteen
+koon kasvaessa. Seuraavat rajat koskevat onnistunutta suoritusta tasomaisilla
+syötteillä. Nämä ovat asymptoottisia arvioita.
+
+### Bowyer–Watson
+
+Jos `n`  on syötteen pisteiden määrä. Toteutus tallentaa pisteet
+`Triangulation`-rakenteeseen ja muodostuneet kolmiot samaan rakenteeseen.
+Tasossa Delaunay-triangulaation kolmioiden määrä kasvaa lineaarisesti
+pisteiden määrän mukana, joten pisteiden ja kolmioiden tallentamiseen tarvitaan
+O(n) muistia. Pisteiden lisäyksen aikana käytettävä reunalista voi myös olla
+O(n), mutta se vapautetaan jokaisen pisteen käsittelyn jälkeen. Superkolmion
+kolme lisäpistettä eivät muuta kasvuluokkaa. Siten toteutuksen huippumuistin
+asymptoottinen tilavaativuus on O(n).
+
+### Kruskal
+
+`V` on graafin solmujen ja `E` särmien määrä. Kruskal kopioi särmät
+järjestämistä varten, mikä vie O(E) muistia. Union-Find tallentaa jokaiselle
+solmulle vanhemman ja rankin eli käyttää O(V) muistia. Lisäksi tuloksena
+syntyvä virittävä puu sisältää enintään V−1 särmää ja tarvitsee O(V) muistia.
+Kun myös syötegraafi lasketaan mukaan, kokonaismuistin tilavaativuus on
+O(V + E). Algoritmin ylimääräinen muisti syötegraafin lisäksi on samoin
+O(V + E).
+
+Tässä projektissa Kruskalin syötegraafi muodostetaan tasomaisesta
+Delaunay-triangulaatiosta, jossa E kasvaa lineaarisesti V:n mukana. Tällöin
+Kruskalin tilavaativuus on O(V). Nämä rajat eivät sisällä tarkkoja
+allokaattorin tai kirjastojen muistiylimenoja.
+
 ## Kääntäminen ja testaus
 
 Makefile sijaitsee hakemistossa `labyrinthGenerator/`. `make` kääntää
@@ -79,6 +111,7 @@ kollineaaristen pisteiden ja ympärysympyrän rajalla olevien pisteiden,
 käsittelyyn. Näiden tapausten laajempi testaus ja allokaatiovirheiden
 järjestelmällinen testaaminen ovat jatkokehityskohteita. Myöskään CLI:n ja
 SDL2-visualisoinnin automaattisia end-to-end-testejä ei ole toteutettu.
+Viimeisellä viikolla toteutan mahdollisesti jonkinlaisia benchmark testejä.
 
 ## LLM-työkalujen käyttö
 
