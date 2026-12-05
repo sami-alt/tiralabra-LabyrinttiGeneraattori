@@ -10,4 +10,4 @@ Lisäsin myös End-to-End testauksen projektiin. Testin toteutin itse mutta sen 
 - End-To-End Testaus 4h
 
 
-**Yhteensä: 10H**
+**Yhteensä: 6H**
