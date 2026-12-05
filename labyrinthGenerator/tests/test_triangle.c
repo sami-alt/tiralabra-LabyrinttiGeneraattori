@@ -94,7 +94,7 @@ void test_point_in_circumcircle_inside(void){
     Triangle t = create_triangle(0, 1, 2);
     Point p = create_point(2.0, 2.0);
 
-    TEST_ASSERT_TRUE(point_in_circumcicle(t, points, p));
+    TEST_ASSERT_TRUE(point_in_circumcircle(t, points, p));
 }
 
 void test_point_in_circumcircle_outside(void){
@@ -107,7 +107,7 @@ void test_point_in_circumcircle_outside(void){
     Triangle t = create_triangle(0, 1, 2);
     Point p = create_point(5.0, 5.0);
 
-    TEST_ASSERT_FALSE(point_in_circumcicle(t, points, p));
+    TEST_ASSERT_FALSE(point_in_circumcircle(t, points, p));
 }
 
 void test_point_in_circumcircle_boundary(void){
@@ -120,7 +120,7 @@ void test_point_in_circumcircle_boundary(void){
     Triangle t = create_triangle(0, 1, 2);
     Point p = create_point(4.0, 4.0);
 
-    TEST_ASSERT_FALSE(point_in_circumcicle(t, points, p));
+    TEST_ASSERT_FALSE(point_in_circumcircle(t, points, p));
 }
 
 void test_point_in_circumcircle_collinear(void){
@@ -133,7 +133,7 @@ void test_point_in_circumcircle_collinear(void){
     Triangle t = create_triangle(0, 1, 2);
     Point p = create_point(2.0, 3.0);
 
-    TEST_ASSERT_FALSE(point_in_circumcicle(t, points, p));
+    TEST_ASSERT_FALSE(point_in_circumcircle(t, points, p));
 }
 
 void test_point_in_triangle_vertex(void){

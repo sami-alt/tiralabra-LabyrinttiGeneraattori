@@ -37,7 +37,7 @@ Orientation get_triangle_orientation(Triangle t, const Point *points) {
     return (determinant > 0) ? CLOCKWISE : COUNTERCLOCKWISE;
 }
 
-int point_in_circumcicle(Triangle t, const Point *points, Point p) {
+int point_in_circumcircle(Triangle t, const Point *points, Point p) {
     Point p1 = points[t.p1];
     Point p2 = points[t.p2];
     Point p3 = points[t.p3];

@@ -497,7 +497,7 @@ int triangulation_satisfies_delaynay(const Triangulation *triangulation){
                 continue; // Skip the vertices of the triangle
             }
             Point point = triangulation->points[j];
-            if (point_in_circumcicle(triangle, triangulation->points, point)){
+            if (point_in_circumcircle(triangle, triangulation->points, point)){
                 return 0;
             }
         }

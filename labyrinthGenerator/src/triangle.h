@@ -16,7 +16,7 @@ typedef enum {
 } Orientation;
 
 
-int point_in_circumcicle(Triangle t, const Point *points, Point p);
+int point_in_circumcircle(Triangle t, const Point *points, Point p);
 Orientation get_triangle_orientation(Triangle t, const Point *points);
 Triangle create_triangle(int p1, int p2, int p3);
 double get_triangle_area(Triangle t, const Point *points);

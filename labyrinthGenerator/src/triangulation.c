@@ -124,7 +124,7 @@ void triangulation_remove_bad_triangles(Triangulation * triangulation, Point poi
     int i = 0;
     while (i < triangulation->num_triangles) {
         Triangle triangle = triangulation->triangles[i];
-        if (point_in_circumcicle(triangle, triangulation->points, point)) {
+        if (point_in_circumcircle(triangle, triangulation->points, point)) {
             edge_list_toggle(boundary, create_edge(triangle.p1, triangle.p2));
             edge_list_toggle(boundary, create_edge(triangle.p2, triangle.p3));
             edge_list_toggle(boundary, create_edge(triangle.p3, triangle.p1));
